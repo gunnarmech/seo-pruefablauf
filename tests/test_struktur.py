@@ -110,3 +110,60 @@ def test_leitfaden_auffrischen():
     assert "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history" in a
     assert "https://developers.google.com/search/updates" in a
     assert "nur der Herausgeber" in a
+
+
+SKILL = WURZEL / "skills" / "seo-pruefablauf"
+VORLAGEN = SKILL / "vorlagen"
+EINSTELLUNGS_SCHLUESSEL = [
+    "Website", "Sprache", "Zweck", "Bauart", "Shop", "Freigabe durch",
+    "Korrekturleser", "Ohne Freigabe erlaubt", "Veröffentlichen",
+    "Search Console", "Weitere Werkzeuge", "Verbotene Vermerke",
+    "Eingerichtet am",
+]
+PROTOKOLLKOPF = (
+    "| Datum | URL | Änderung | Freigabe | Status | Klicks | Impressionen "
+    "| Position | Top-Suchbegriffe | Nachkontrolle ab | Ergebnis |"
+)
+
+
+def test_vorlagen_vorhanden():
+    for n in ("einstellungen.md", "hausregeln.md", "fakten.md", "protokoll.md"):
+        assert (VORLAGEN / n).is_file(), n
+    assert (SKILL / "einrichtung.md").is_file()
+
+
+def test_protokollkopf():
+    zeilen = (VORLAGEN / "protokoll.md").read_text(encoding="utf-8").splitlines()
+    assert PROTOKOLLKOPF in zeilen
+    trenn = zeilen[zeilen.index(PROTOKOLLKOPF) + 1]
+    assert re.fullmatch(r"\|(\s*-+\s*\|){11}", trenn), trenn
+
+
+def test_einstellungen_schluessel():
+    zeilen = (VORLAGEN / "einstellungen.md").read_text(encoding="utf-8").splitlines()
+    for s in EINSTELLUNGS_SCHLUESSEL:
+        assert any(z.startswith(f"- {s}:") for z in zeilen), s
+
+
+def test_einrichtung_kernpunkte():
+    t = (SKILL / "einrichtung.md").read_text(encoding="utf-8").lower()
+    for k in ("search console", "meta-tag", "ersetzt keine rechtsberatung",
+              "offen:", "kein durchgang", "## recht", "## nur für shops"):
+        assert k in t, k
+    assert re.search(r"veröffentlichen.{0,200}vorgabe.{0,40}nutzer", t, re.S) or \
+        re.search(r"vorgabe.{0,40}`nutzer`", t, re.S)
+
+
+def test_vorlagen_formate():
+    fakten = (VORLAGEN / "fakten.md").read_text(encoding="utf-8")
+    muster = re.compile(r"^- .+ \(Quelle: .+, Stand \d{2}\.\d{2}\.\d{4}\)$")
+    kommentare = re.findall(r"<!--(.*?)-->", fakten, re.S)
+    assert any(muster.match(z.strip()) for k in kommentare for z in k.splitlines())
+    echte = re.sub(r"<!--.*?-->", "", fakten, flags=re.S)
+    assert not any(muster.match(z) for z in echte.splitlines())
+    regeln = (VORLAGEN / "hausregeln.md").read_text(encoding="utf-8")
+    assert "## Recht" in regeln.splitlines()
+    assert re.search(
+        r"<!--.*?- <Regel> \(Quelle: <URL>, geprüft <TT\.MM\.JJJJ>, bestätigt durch Nutzer\).*?-->",
+        regeln, re.S)
+    assert "- offen: <Frage> (gesucht in: <Quellen>)" in regeln
