@@ -1,0 +1,10 @@
+{
+  "name": "seo-pruefablauf",
+  "description": "SEO-Prüfablauf für eine Website: von Bestand bis Einbau mit einer einzigen unabhängigen Prüfung, Search Console als Pflicht und Nachkontrolle nach Zahlen.",
+  "version": "1.0.0",
+  "author": {"name": "gunnarmech"},
+  "homepage": "https://github.com/gunnarmech/seo-pruefablauf",
+  "repository": "https://github.com/gunnarmech/seo-pruefablauf",
+  "license": "MIT",
+  "keywords": ["seo", "search-console", "google", "content", "review"]
+}
