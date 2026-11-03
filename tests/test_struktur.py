@@ -169,3 +169,44 @@ def test_vorlagen_formate():
         r"<!--.*?- <Regel> \(Quelle: <URL>, geprüft <TT\.MM\.JJJJ>, bestätigt durch Nutzer\).*?-->",
         regeln, re.S)
     assert "- offen: <Frage> (gesucht in: <Quellen>)" in regeln
+
+
+def test_skill_frontmatter():
+    import yaml
+    t = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    m = re.match(r"^---\r?\n(.*?)\r?\n---", t, re.DOTALL)
+    assert m
+    d = yaml.safe_load(m.group(1))
+    assert d["name"] == "seo-pruefablauf"
+    roh = [z for z in m.group(1).splitlines() if z.startswith("description:")]
+    assert roh and roh[0].split(":", 1)[1].strip().startswith('"')
+
+
+def test_pruefer_platzhalter():
+    t = (SKILL / "pruefer-auftrag.md").read_text(encoding="utf-8")
+    for n in ("LEITFADEN_PFAD", "DATEN_PFAD", "SEITE_URL", "ENTWURF_PFAD",
+              "BRIEFING", "NACHPRUEFUNG"):
+        assert re.search(r"^.*\{" + n + r"\}\s*$", t, re.M), n
+
+
+def test_skill_kernpunkte():
+    t = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    auff = _abschnitt(_leitfaden_text(), "## Auffrischen")
+    urls = re.findall(r"https://\S+", auff)
+    assert len(urls) == 2
+    for k in ("einrichtung.md", "Search Console", "wartet auf Veröffentlichung",
+              "zwölf Monate", 'model: "opus"', "28 Tage", "eigenen Zweig", *urls):
+        assert k in t, k
+
+
+def test_pruefer_kernpunkte():
+    t = (SKILL / "pruefer-auftrag.md").read_text(encoding="utf-8")
+    for k in ("## Muss", "## Abwägen", "Eine fehlende Aussage ist kein Mangel",
+              "an geänderter Stelle, kein neues Thema", "- keine"):
+        assert k in t, k
+
+
+def test_readme_installation():
+    t = (WURZEL / "README.md").read_text(encoding="utf-8")
+    assert "/plugin marketplace add gunnarmech/seo-pruefablauf" in t
+    assert "/plugin install seo-pruefablauf@seo-pruefablauf" in t
