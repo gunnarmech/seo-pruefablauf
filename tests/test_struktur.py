@@ -140,9 +140,11 @@ def test_protokollkopf():
 
 
 def test_einstellungen_schluessel():
-    zeilen = (VORLAGEN / "einstellungen.md").read_text(encoding="utf-8").splitlines()
+    text = (VORLAGEN / "einstellungen.md").read_text(encoding="utf-8")
+    zeilen = re.sub(r"<!--.*?-->", "", text, flags=re.S).splitlines()
     for s in EINSTELLUNGS_SCHLUESSEL:
-        assert any(z.startswith(f"- {s}:") for z in zeilen), s
+        n = sum(1 for z in zeilen if z.startswith(f"- {s}:"))
+        assert n == 1, f"{s}: {n}x"
 
 
 def test_einrichtung_kernpunkte():
