@@ -6,7 +6,7 @@ Zusammengefasst aus den offiziellen Seiten von Google Search Central, Google Sea
 
 ## Wie dieser Leitfaden gemeint ist
 
-Die meisten Punkte sind Grundsätze, keine Pflichtfelder. Sie gelten im Normalfall. Passt einer auf eine Seite nicht, wird abgewogen und bestmöglich gelöst, nicht auf Krampf erfüllt. Beispiel: Gibt es zu einem Thema keine eigene Erfahrung, wird keine erfunden. Google nennt Erfindungen ausdrücklich eine Täuschung (siehe "Selbstprüfung für jede Seite"). Dann trägt die Seite durch anderes, etwa saubere Quellen, eine klare Einordnung oder eigene Daten. Eine erzwungene Erfüllung ist meist schlechter als eine ehrliche Lücke.
+Die meisten Punkte sind Grundsätze, keine Pflichtfelder. Sie gelten im Normalfall. Passt einer auf eine Seite nicht, wird abgewogen und bestmöglich gelöst, nicht auf Krampf erfüllt. Beispiel: Gibt es zu einem Thema keine eigene Erfahrung, wird keine erfunden. Google nennt erfundene Autorenprofile und falsche Qualifikationen ausdrücklich eine Täuschung (siehe "Selbstprüfung für jede Seite"); erfundene Erfahrung vermeidet dieser Leitfaden aus derselben Überlegung, das ist seine Folgerung und keine Aussage der Quelle. Dann trägt die Seite durch anderes, etwa saubere Quellen, eine klare Einordnung oder eigene Daten. Eine erzwungene Erfüllung ist meist schlechter als eine ehrliche Lücke.
 
 Hart sind nur diese Bereiche, dort wird nicht abgewogen:
 
@@ -163,7 +163,7 @@ Wer, wie, warum:
 
 - Core Web Vitals: LCP innerhalb von 2,5 Sekunden, INP unter 200 Millisekunden, CLS höchstens 0,1; als Messgröße gilt laut web.dev das 75. Perzentil der Seitenaufrufe, getrennt nach mobil und Desktop. Google empfiehlt gute Werte für den Erfolg in der Suche und für die Nutzererfahrung allgemein. Prüfen im Bericht Core Web Vitals der Search Console.
 - Page Experience: Es gibt kein einzelnes Signal. Außer den Core Web Vitals helfen die anderen Aspekte dem Ranking nicht direkt; Google zeigt weiter die relevanteste Seite, auch bei schwachem Seitenerlebnis. Googles Fragen dazu: sichere Auslieferung über HTTPS, gute Darstellung auf Mobilgeräten, keine aufdringlichen Interstitials.
-- URLs: lesbare Wörter statt langer ID-Nummern, Session-IDs vermeiden. Wörter mit Bindestrich trennen, nicht mit Unterstrich (Googles Empfehlung, aktualisiert 23.10.2026). Groß- und Kleinschreibung zählt: `/APPLE` und `/apple` sind für Google verschiedene URLs; wenn der Server beide gleich behandelt, einheitlich schreiben.
+- URLs: lesbare Wörter statt langer ID-Nummern, Session-IDs vermeiden. Wörter mit Bindestrich trennen, nicht mit Unterstrich (Googles Empfehlung; Seite Stand 21.10.2026, Changelog-Eintrag 23.10.2026). Groß- und Kleinschreibung zählt: `/APPLE` und `/apple` sind für Google verschiedene URLs; wenn der Server beide gleich behandelt, einheitlich schreiben.
 - Pro Inhalt eine URL: Google wählt die kanonische; Varianten daher bewusst zusammenführen (siehe "Vor dem Schreiben").
 - CSS und JavaScript nicht vor Google sperren; sonst kann Google die Seiten unter Umständen nicht verstehen.
 - Bilder mit kurzem, beschreibendem Alt-Text, der die Beziehung zwischen Bild und Inhalt erklärt.

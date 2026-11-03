@@ -10,7 +10,7 @@ def alle_textdateien():
     dateien = []
     for muster in ("*.md", "*.json", "*.py"):
         for p in WURZEL.rglob(muster):
-            if ".git" in p.parts:
+            if {".git", ".venv", "__pycache__"} & set(p.parts):
                 continue
             dateien.append(p)
     return sorted(set(dateien))
@@ -21,6 +21,12 @@ def test_manifest():
     assert d["name"] == "seo-pruefablauf"
     assert d["license"] == "MIT"
     assert d["version"]
+
+
+def test_versionen_gleich():
+    plugin = json.loads((WURZEL / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    markt = json.loads((WURZEL / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    assert plugin["version"] == markt["plugins"][0]["version"]
 
 
 def test_marketplace():
@@ -195,7 +201,8 @@ def test_skill_kernpunkte():
     urls = re.findall(r"https://\S+", auff)
     assert len(urls) == 2
     for k in ("einrichtung.md", "Search Console", "wartet auf Veröffentlichung",
-              "zwölf Monate", 'model: "opus"', "28 Tage", "eigenen Zweig", *urls):
+              "zwölf Monate", 'model: "opus"', "28 Tage", "Zweig `seo/<seite>`",
+              "date +%d.%m.%Y", *urls):
         assert k in t, k
 
 
@@ -210,3 +217,66 @@ def test_readme_installation():
     t = (WURZEL / "README.md").read_text(encoding="utf-8")
     assert "/plugin marketplace add gunnarmech/seo-pruefablauf" in t
     assert "/plugin install seo-pruefablauf@seo-pruefablauf" in t
+
+
+def test_skill_heutiges_datum_und_fristen():
+    t = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    vor = t.split("## Vor Schritt 1", 1)[1].split("## Harte Grenzen", 1)[0]
+    erste = [z for z in vor.splitlines() if z.startswith("- ")][0]
+    for k in ("heutige Datum", "date +%d.%m.%Y", "zwölf Monate", "drei Monate", "vier Wochen"):
+        assert k in erste, k
+
+
+def test_skill_zweige_und_protokoll():
+    t = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    for k in ("seo/<seite>", "seo/einrichtung", "git branch -a --no-merged",
+              "git show <zweig>:seo/protokoll.md", "(Zweig seo/startseite)"):
+        assert k in t, k
+    e = (SKILL / "einrichtung.md").read_text(encoding="utf-8")
+    assert "seo/einrichtung" in e
+
+
+def test_skill_korrekturleser_uebergang():
+    t = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    for k in ("Eingebaut wird erst nach dem Okay des Korrekturlesers",
+              "Zeilen mit Status `wartet auf Korrektur`",
+              "ausschließlich streichen oder umformulieren",
+              "Vorschlag für einen neuen Durchgang"):
+        assert k in t, k
+
+
+def test_skill_cms_veroeffentlichen():
+    t = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    cms = t.split("- **CMS: <Name>:**", 1)[1].split("\n\n", 1)[0]
+    for k in ("unveröffentlichten Entwurf", "vor jedem Schreibzugriff, der live wirkt",
+              "wartet auf Veröffentlichung"):
+        assert k in cms, k
+
+
+def test_exakter_seitenfilter():
+    for n in ("SKILL.md", "einrichtung.md"):
+        t = (SKILL / n).read_text(encoding="utf-8")
+        assert "exakt" in t and "vollständige Seiten-URL" in t, n
+        assert "URL enthält" in t, n
+    t = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    assert "identischem Filter" in t
+
+
+def test_skill_rich_results_und_schlussbericht():
+    t = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    assert "Bei `Veröffentlichen: Nutzer` jetzt den Rich-Results-Test" in t
+    schluss = t.split("## Schlussbericht", 1)[1]
+    assert "`offen:`" in schluss
+
+
+def test_einrichtung_hausregeln_abfragen():
+    t = (SKILL / "einrichtung.md").read_text(encoding="utf-8")
+    assert "Hausregeln: Schreibweisen, Marke, Stil, verbotene Begriffe" in t
+    assert "keine besonderen" in t
+
+
+def test_readme_start_und_aktivierung():
+    t = (WURZEL / "README.md").read_text(encoding="utf-8")
+    assert "/seo-pruefablauf:seo-pruefablauf" in t
+    assert '"extraKnownMarketplaces"' in t and '"enabledPlugins"' in t
+    assert "Cloud-Sitzungen" in t
