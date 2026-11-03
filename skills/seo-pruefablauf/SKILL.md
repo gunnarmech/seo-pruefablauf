@@ -1,6 +1,6 @@
 ---
 name: seo-pruefablauf
-description: "Use when a page of the user's website is to be rewritten, revised, newly built or checked for SEO, or when asking whether a page is done or has worked: Seite einer Website überarbeiten, neu bauen oder auf SEO prüfen, Protokoll und Nachkontrolle nach Zahlen, auch bei der Frage, ob eine Seite fertig ist oder gewirkt hat."
+description: "Use when a page of the user's website is to be rewritten, revised, newly built or checked for SEO, or when asking whether a page is done or has worked, also when only the plan or the way of working is asked for (load it first, before describing anything): Seite einer Website überarbeiten, neu bauen oder auf SEO prüfen, Protokoll und Nachkontrolle nach Zahlen, auch bei der Frage, ob eine Seite fertig ist oder gewirkt hat."
 ---
 
 # SEO-Prüfablauf
@@ -13,7 +13,8 @@ Dateien des Projekts, alle im Ordner `seo/` des Projekts des Nutzers: `einstellu
 
 ## Vor Schritt 1
 
-- **Einrichtung:** Fehlt `seo/einstellungen.md`, zuerst [einrichtung.md](einrichtung.md) ausführen. Fehlt die Search Console (kein Zugang, kein Export), gibt es keinen Durchgang.
+- **Dateien lesen:** Sieh zuerst nach, ob `seo/einstellungen.md` existiert, und lies vorhandene Dateien aus `seo/` (`einstellungen.md`, `hausregeln.md`, `fakten.md`, `protokoll.md`). Das ist Lesen und gehört auch dann zum Vorgehen, wenn nichts ausgeführt, eingebaut oder gesendet werden soll.
+- **Einrichtung:** Fehlt `seo/einstellungen.md`, lies [einrichtung.md](einrichtung.md) und gehe sie vor allem anderen durch: eine einzige Nachricht mit allen Fragen, jede mit Vorgabe (u. a. `Veröffentlichen: Nutzer`), die Search Console als Pflicht, dann die Rechtsrecherche mit offiziellen Quellen und dem Satz "Das ersetzt keine Rechtsberatung". Die Kurzfassung ersetzt `einrichtung.md` nicht: lies die Datei selbst, bevor du die Einrichtung beschreibst oder ausführst. Fehlt die Search Console (kein Zugang, kein Export) oder lehnt der Nutzer sie ab, gibt es keinen Durchgang und keinen Entwurf. Biete dann an, den Zugang gemeinsam einzurichten (Property anlegen, Inhaberschaft bestätigen, Export), und nenne die Einrichtung als offenen Punkt.
 - **Sicherheitsnetz Aktualität:** Abschnitt `## Auffrischen` im Leitfaden lesen und gegen den Stand prüfen: Status-Dashboard https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history und Changelog https://developers.google.com/search/updates. Steht dort Neueres, die betroffene offizielle Seite für diesen Durchgang direkt lesen und dem Nutzer sagen, dass der Leitfaden veraltet ist. Die Plugin-Dateien nicht ändern, das tut nur der Herausgeber.
 - **Rechtszeilen:** Trägt eine Rechtszeile in `seo/hausregeln.md` ein `geprüft`-Datum, das älter als zwölf Monate ist, schlage eine erneute Prüfung an der Quelle vor und nenne die Zeilen. Geändert wird nichts ohne Bestätigung des Nutzers.
 
