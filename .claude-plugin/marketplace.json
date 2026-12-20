@@ -9,7 +9,7 @@
       "name": "seo-pruefablauf",
       "source": "./",
       "description": "SEO-Prüfablauf für eine Website: von Bestand bis Einbau mit einer einzigen unabhängigen Prüfung, Search Console als Pflicht und Nachkontrolle nach Zahlen.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

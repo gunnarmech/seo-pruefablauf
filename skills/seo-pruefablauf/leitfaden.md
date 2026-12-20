@@ -1,6 +1,6 @@
 # Leitfaden für Suchmaschinen-Optimierung nach Google
 
-Stand: 03.11.2026
+Stand: 20.12.2026
 
 Zusammengefasst aus den offiziellen Seiten von Google Search Central, Google Search Console, Google Merchant Center und web.dev. Jede inhaltliche Aussage hängt an einer dort gelesenen Seite; die Quellen stehen unten. Was sich nicht belegen ließ, steht nicht darin. Wo ein Satz eine Folgerung dieses Leitfadens ist und keine Aussage der Quelle, steht das dabei.
 
@@ -23,8 +23,8 @@ Wer von einem Grundsatz abweicht, nennt die Abweichung kurz mit Grund, damit sie
 
 Dieser Leitfaden ist veraltet, wenn eines davon zutrifft:
 
-- Im Status-Dashboard steht ein Ranking-Update, das nach dem 03.11.2026 begonnen hat (am 03.11.2026 geprüft: das jüngste begann am 24.09.2026): https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history
-- Im Changelog der Dokumentation stehen Einträge nach dem 26.10.2026 (am 03.11.2026 geprüft: keine): https://developers.google.com/search/updates
+- Im Status-Dashboard steht ein Ranking-Update, das nach dem 16.12.2026 angekündigt wurde oder begonnen hat (am 20.12.2026 geprüft: das jüngste ist das January 2027 core update, am 16.12.2026 vorangekündigt, ohne Startdatum): https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history
+- Im Changelog der Dokumentation stehen Einträge nach dem 11.12.2026 (am 20.12.2026 geprüft: keine; eingearbeitet wurden die Einträge vom 01.12. und 02.12. zu generativer KI und den Search-Console-Berichten sowie vom 24.11. zum Feedback zu Ranking-Updates; die übrigen Einträge seit dem 26.10. betreffen Themen, die dieser Leitfaden nicht behandelt): https://developers.google.com/search/updates
 - Der Stand ist älter als drei Monate (Regel dieses Leitfadens, keine Aussage von Google).
 
 Diesen Leitfaden frischt nur der Herausgeber auf. Ist er veraltet, nennt der Skill das als offenen Punkt und liest für den Durchgang die betroffene offizielle Seite direkt.
@@ -35,6 +35,10 @@ Nach dem Status-Dashboard (Zeiten dort in US/Pacific; Beginn und Dauer wie angez
 
 | Update | Beginn | Dauer laut Dashboard |
 |---|---|---|
+| January 2027 core update | 16.12.2026 | Information (vorangekündigt für Januar 2027, ohne Startdatum) |
+| December 2026 spam update | 08.12.2026 | 1 Tag 4 Std. |
+| December 2026 core update | 24.11.2026 | 23 Tage 19 Std. (Ankündigung am 24.11.; laut Dashboard-Eintrag veröffentlicht am 02.12.2026, abgeschlossen am 18.12.2026) |
+| November 2026 core update | 10.11.2026 | 13 Tage 20 Std. |
 | September 2026 spam update | 24.09.2026 | 13 Tage 16 Std. |
 | August 2026 spam update | 18.08.2026 | 2 Tage 16 Std. |
 | June 2026 spam update | 24.06.2026 | 2 Tage 1 Std. |
@@ -46,6 +50,8 @@ Nach dem Status-Dashboard (Zeiten dort in US/Pacific; Beginn und Dauer wie angez
 
 Google nennt Core Updates "significant, broad changes" mit dem Zusatz "several times a year" und kündigt sie an. Kleinere Core Updates laufen laut Changelog-Eintrag vom 09.12.2025 laufend.
 
+Zum January 2027 core update schreibt Google bei der Vorankündigung vom 16.12.2026: "improving how our systems evaluate content, including freshness, especially when people ask longer, more complex questions"; es gilt für alle Orte und Sprachen.
+
 ## Umgang mit einem Core Update
 
 1. Warten, bis das Update als abgeschlossen gilt.
@@ -55,6 +61,7 @@ Google nennt Core Updates "significant, broad changes" mit dem Zusatz "several t
    - Großer Verlust (Beispiel: Position 4 auf 29): eine tiefere Prüfung der ganzen Website mit den Fragen aus "Selbstprüfung für jede Seite", auch durch Vertrauenspersonen ohne Bezug zur Website.
 4. Keine Schnellreparaturen. Löschen von Inhalten ist laut Google das letzte Mittel.
 5. Es kann Monate dauern, bis die Systeme eine Verbesserung bestätigen. Zeigt sich nach einigen Monaten nichts, kann das heißen, dass erst das nächste Core Update wirkt. Eine Garantie gibt es nicht.
+6. Rückmeldung an Google (seit 24.11.2026): In der Search Console über "Submit Feedback", mit dem Hashtag des Updates (Beispiel von Google: `#NovemberCoreUpdate2026`; zu finden im letzten Eintrag der Ankündigung im Status-Dashboard, der den Abschluss bestätigt). Google wertet die Rückmeldungen gesammelt aus; sie führen laut Google nicht zu manuellen Änderungen am Ranking einzelner URLs.
 
 ## Umgang mit einem Spam-Update
 
@@ -149,12 +156,12 @@ Wer, wie, warum:
 ## AI Overviews und AI Mode
 
 - Für AI Overviews und AI Mode gibt es laut Google keine zusätzlichen Anforderungen und keine besonderen Optimierungen; die bewährten SEO-Verfahren bleiben maßgeblich. Optimierung für generative KI-Suche ist laut Googles Leitfaden Optimierung der Sucherfahrung und damit weiter SEO. "AEO" und "GEO" sind die Kürzel für "answer engine optimization" und "generative engine optimization".
-- Voraussetzung: Die Seite ist indexiert und darf mit Snippet in der Google-Suche erscheinen.
+- Voraussetzung: Die Seite ist indexiert und darf mit Snippet in der Google-Suche erscheinen. Zusätzlich muss die Website laut Googles Leitfaden in der Search Console in "Search generative AI features" einbezogen sein (Standard, siehe unten).
 - Nicht nötig, laut Google ohne Wirkung auf Sichtbarkeit und Ranking: llms.txt und andere maschinenlesbare KI-Dateien (die Google Search ignoriert), Inhalte in winzige Stücke zerlegen, spezielles schema.org-Markup. Strukturierte Daten sind für generative KI-Suche nicht erforderlich. Eine ideale Seitenlänge gibt es nicht.
 - Unechte "Erwähnungen" im Netz zu suchen ist laut Google weniger hilfreich, als es scheint.
 - Inhalte schaffen, die nicht austauschbar sind. "Commodity content" (Googles Beispiel: "7 Tips for First-Time Homebuyers") beruht oft auf Allgemeinwissen, das von jedem stammen könnte; nicht nur wiederholen, was andere schon gesagt haben oder ein generatives Modell leicht erzeugen könnte.
 - Keine Seiten für jede Fragevariante anlegen, wenn das vor allem dazu dient, Rankings oder generative KI-Antworten zu manipulieren: Das verstößt laut Google gegen die Spam-Richtlinie zu scaled content abuse.
-- Messung: Klicks, Impressionen und Positionen aus KI-Funktionen zählen im Leistungsbericht der Search Console unter dem Suchtyp "Web". Der Bericht "Generative AI performance" zeigt zusätzlich Impressionen aus AI Overviews und AI Mode (Reiter Pages, Countries, Dates, Devices; nur Impressionen, keine Klicks).
+- Messung: Klicks, Impressionen und Positionen aus KI-Funktionen zählen im Leistungsbericht der Search Console unter dem Suchtyp "Web". Der Bericht "Generative AI performance" zeigt zusätzlich Klicks, Impressionen und CTR aus AI Overviews und AI Mode (Reiter Pages, Countries, Dates, Devices); Klicks und CTR kamen laut Blogbeitrag vom 01.12.2026 neu dazu. Im Insights-Bericht gibt es dazu Gruppen ähnlicher Suchanfragen mit Impression Share; Google schaltet das schrittweise frei, es kann also noch fehlen.
 - Einbeziehung in KI-Funktionen: Die Einstellung "Search generative AI control" in der Search Console steuert, ob Links und Inhalte der Website in den KI-Funktionen erscheinen. Standard ist die Einbeziehung; seit dem 31.08.2026 gilt die Einstellung weltweit für alle Websites. Sie steuert nicht das KI-Training; dafür gibt es Google-Extended.
 - Darstellung in der Suche steuern: `nosnippet`, `data-nosnippet`, `max-snippet`, `noindex`.
 - KI-Agenten sehen eine Website über Screenshots, rohes HTML und den Accessibility-Tree. Laut web.dev hilft semantisches HTML (`<button>` und `<a>` statt umgebauter `<div>` und `<span>`, `for`-Attribut an `<label>`), und ein ständig springendes Layout verwirrt Agenten. Google nennt Protokolle wie das Universal Commerce Protocol als "emerging"; beobachten, nicht einbauen.
@@ -244,26 +251,31 @@ Google erkennt Verstöße über automatische Systeme und bei Bedarf durch mensch
 
 ## Quellen
 
-Alle Seiten am 03.11.2026 gelesen. "Stand" ist das Datum aus der Fußzeile der Seite; wo die Seite keines nennt, steht "gelesen".
+Alle Seiten am 03.11.2026 gelesen, sofern nicht anders vermerkt. "Stand" ist das Datum aus der Fußzeile der Seite; wo die Seite keines nennt, steht "gelesen".
 
-- Core Updates: https://developers.google.com/search/docs/appearance/core-updates (Stand 10.12.2025)
-- Spam-Updates: https://developers.google.com/search/updates/spam-updates (gelesen 03.11.2026)
+- Core Updates: https://developers.google.com/search/docs/appearance/core-updates (Stand 01.12.2026, gelesen 20.12.2026; Text deckt sich mit diesem Leitfaden)
+- Spam-Updates: https://developers.google.com/search/updates/spam-updates (Stand 01.12.2026, gelesen 20.12.2026; Text deckt sich mit diesem Leitfaden)
 - Manuelle Maßnahmen, Hilfeseite: https://support.google.com/webmasters/answer/9044175 (gelesen 03.11.2026)
 - Site-Reputation-Richtlinie im EWR, Blogbeitrag vom 28.08.2026: https://developers.google.com/search/blog/2026/08/update-site-reputation-policy (gelesen 03.11.2026)
 - Hilfreiche, verlässliche, menschenzentrierte Inhalte: https://developers.google.com/search/docs/fundamentals/creating-helpful-content (Stand 05.10.2026)
-- Generative KI-Inhalte: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content (Stand 01.10.2026)
-- KI-Funktionen in der Google-Suche: https://developers.google.com/search/docs/appearance/ai-features (Stand 10.12.2025)
-- Optimierung für generative KI-Suche: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide (Stand 10.07.2026)
+- Generative KI-Inhalte: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content (Stand 01.12.2026, gelesen 20.12.2026; Text deckt sich mit diesem Leitfaden)
+- KI-Funktionen in der Google-Suche, frühere Seite https://developers.google.com/search/docs/appearance/ai-features (gelesen 20.12.2026: laut Changelog-Eintrag vom 02.12.2026 entfernt, die Adresse leitet auf den Leitfaden zur Optimierung für generative KI um)
+- Optimierung für generative KI-Suche: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide (Stand 02.12.2026, gelesen 20.12.2026)
 - Websites für KI-Agenten (web.dev): https://web.dev/articles/ai-agent-site-ux (gelesen 03.11.2026)
 - Inhalte steuern: https://developers.google.com/search/docs/crawling-indexing/control-what-you-share (Stand 21.10.2026)
 - Search Console, Search generative AI control: https://support.google.com/webmasters/answer/16908024 (gelesen 03.11.2026)
-- Search Console, Bericht Generative AI performance: https://support.google.com/webmasters/answer/16984139 (gelesen 03.11.2026)
+- Search Console, Bericht Generative AI performance: https://support.google.com/webmasters/answer/16984139 (gelesen 20.12.2026)
+- Search-Console-Berichte zu generativer KI, Blogbeitrag vom 01.12.2026: https://developers.google.com/search/blog/2026/12/search-generative-ai-insights (gelesen 20.12.2026)
+- Status-Dashboard, December 2026 core update: https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X (gelesen 20.12.2026)
+- Status-Dashboard, January 2027 core update: https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp (gelesen 20.12.2026)
+- Feedback zu Ranking-Änderungen: https://developers.google.com/search/docs/ranking/submit-feedback (Stand 03.12.2026, gelesen 20.12.2026)
+- Über Ranking-Updates informiert bleiben: https://developers.google.com/search/docs/ranking/stay-informed (Stand 01.12.2026, gelesen 20.12.2026)
 - Spam-Richtlinien: https://developers.google.com/search/docs/essentials/spam-policies (Stand 28.08.2026)
 - Nutzer-Spam verhindern: https://developers.google.com/search/docs/monitor-debug/prevent-abuse (gelesen 03.11.2026)
 - Seitenerlebnis: https://developers.google.com/search/docs/appearance/page-experience (Stand 22.09.2026)
 - Core Web Vitals: https://developers.google.com/search/docs/appearance/core-web-vitals (Stand 10.12.2025)
 - Core Web Vitals, Schwellen und Perzentil (web.dev): https://web.dev/articles/vitals (gelesen 03.11.2026)
-- SEO-Starter-Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide (Stand 10.12.2025)
+- SEO-Starter-Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide (Stand 01.12.2026, gelesen 20.12.2026; die Aussage zu doppelten Inhalten gilt weiter)
 - URL-Struktur: https://developers.google.com/search/docs/crawling-indexing/url-structure (Stand 21.10.2026)
 - Crawlbare Links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable (Stand 10.12.2025)
 - Links qualifizieren (sponsored, ugc, nofollow): https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links (Stand 10.12.2025)
@@ -276,5 +288,5 @@ Alle Seiten am 03.11.2026 gelesen. "Stand" ist das Datum aus der Fußzeile der S
 - Merchant Center, KI-generierte Inhalte: https://support.google.com/merchants/answer/14743464 (gelesen 03.11.2026)
 - Merchant Center, Gesundheit und Arzneimittel: https://support.google.com/merchants/answer/17234034 (gelesen 03.11.2026)
 - Richtlinien für Search Quality Rater (PDF, Fassung vom 11.09.2025): https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf (Stand 11.09.2025)
-- Changelog der Dokumentation: https://developers.google.com/search/updates (gelesen 03.11.2026)
-- Status-Dashboard der Suche: https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history (gelesen 03.11.2026)
+- Changelog der Dokumentation: https://developers.google.com/search/updates (gelesen 20.12.2026)
+- Status-Dashboard der Suche: https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history (gelesen 20.12.2026)
